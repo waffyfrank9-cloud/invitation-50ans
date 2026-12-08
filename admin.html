@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Réservations 50 ans, espace organisateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@800&display=swap">
+<style>
+:root{--noir:#0B0A08;--noir-2:#12100B;--noir-3:#16130D;--or:#E3B23C;--or-clair:#F6D77A;--creme:#F5EBD3;--creme-2:#CFC3A6;--filet:#5A4A22;--filet-2:#8C7437;--erreur:#FF9A8A;--ok:#7FD6A0;--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noir);color:var(--creme);font-family:var(--sans);font-size:16px;line-height:1.5}
+[hidden]{display:none!important}
+a{color:var(--or)}
+button,input{font-family:var(--sans)}
+:focus-visible{outline:3px solid var(--or-clair);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:40px max(24px,env(safe-area-inset-left,0px)) 64px max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-family:var(--serif);font-weight:800;font-size:34px;line-height:1.15;color:var(--or)}
+h2{margin:0;font-family:var(--serif);font-weight:800;font-size:24px;color:var(--or-clair)}
+.card{background:var(--noir-3);border:1px solid var(--filet-2);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.login{max-width:440px;margin:0 auto;width:100%}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-weight:600}
+input[type=text],input[type=email],input[type=password],input[type=search]{width:100%;min-height:48px;padding:0 14px;font-size:17px;color:var(--creme);background:var(--noir);border:1.5px solid var(--filet-2);border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;font-size:16px;font-weight:600;border-radius:999px;border:1.5px solid var(--or);background:var(--or);color:var(--noir);cursor:pointer}
+.btn:hover{background:var(--or-clair)}
+.btn.ghost{background:transparent;color:var(--or-clair)}
+.btn.ghost:hover{background:rgba(227,178,60,.12)}
+.btn.danger{background:transparent;color:var(--erreur);border-color:var(--erreur);min-height:36px;padding:0 14px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--erreur);font-size:15px}
+.muted{color:var(--creme-2);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar .actions{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{background:var(--noir-3);border:1px solid var(--filet);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.stat .n{font-family:var(--serif);font-weight:800;font-size:38px;line-height:1.1;color:var(--or-clair);font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--creme-2)}
+.sources{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--filet-2);border-radius:999px;padding:6px 14px;font-size:15px}
+.chip b{color:var(--or-clair);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--filet);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:820px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--filet)}
+th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--creme-2);background:var(--noir-2);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.msg{max-width:260px;overflow-wrap:anywhere}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.tag.oui{background:rgba(127,214,160,.16);color:var(--ok)}
+.tag.non{background:rgba(255,154,138,.14);color:var(--erreur)}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section id="view-config" class="card login" hidden>
+    <h1>Configuration manquante</h1>
+    <p class="muted">Renseignez l’adresse et la clé de votre projet Supabase dans le fichier config.js (README, étape 4), puis rechargez cette page.</p>
+  </section>
+
+  <section id="view-login" class="card login" hidden>
+    <h1>Espace organisateur</h1>
+    <form id="login-form" style="display:flex;flex-direction:column;gap:18px" novalidate>
+      <div class="field"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username"></div>
+      <div class="field"><label for="l-pass">Mot de passe</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+      <div class="err" id="l-err" role="alert" hidden></div>
+      <button class="btn" type="submit" id="l-btn">Se connecter</button>
+    </form>
+  </section>
+
+  <div id="view-dash" hidden style="display:flex;flex-direction:column;gap:28px">
+    <div class="bar">
+      <h1>Réservations, 50 ans</h1>
+      <div class="actions">
+        <button class="btn ghost" id="refresh" type="button">Actualiser</button>
+        <button class="btn ghost" id="export" type="button">Exporter en CSV</button>
+        <button class="btn ghost" id="logout" type="button">Se déconnecter</button>
+      </div>
+    </div>
+
+    <div class="err" id="d-err" role="alert" hidden></div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <h2>Origine des visites</h2>
+      <div class="sources" id="sources"></div>
+      <div class="muted">Ajoutez ?src=whatsapp (ou facebook, sms…) au lien que vous partagez pour savoir d’où viennent les visiteurs.</div>
+    </div>
+
+    <div class="card">
+      <div class="bar">
+        <h2>Liste des réservations</h2>
+        <div style="min-width:240px;flex:0 1 320px"><input id="filter" type="search" placeholder="Rechercher un nom, un numéro, un code" aria-label="Rechercher dans les réservations"></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th>Date</th><th>Code</th><th>Nom</th><th>Téléphone</th><th>Présence</th><th class="num">Pers.</th><th>E-mail</th><th>Message</th><th><span class="sr" style="position:absolute;left:-9999px">Action</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="muted" id="count"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = window.APP_CONFIG || {};
+  var configured = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY &&
+    CFG.SUPABASE_URL.indexOf('VOTRE') === -1 && CFG.SUPABASE_ANON_KEY.indexOf('VOTRE') === -1);
+
+  function $(id) { return document.getElementById(id); }
+  function show(name) {
+    ['config', 'login', 'dash'].forEach(function (n) { $('view-' + n).hidden = n !== name; });
+  }
+
+  if (!configured || !window.supabase) { show('config'); return; }
+
+  var sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  var all = [];
+
+  function fmtDate(iso) {
+    try {
+      return new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Douala', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return iso; }
+  }
+  function dashError(msg) {
+    var b = $('d-err');
+    if (msg) { b.textContent = msg; b.hidden = false; } else { b.textContent = ''; b.hidden = true; }
+  }
+
+  function renderStats(s) {
+    var items = [
+      ['Visites', s.visites], ['Visiteurs uniques', s.visiteurs_uniques],
+      ['Réservations', s.reservations], ['Présents', s.presents],
+      ['Personnes attendues', s.personnes], ['Absents', s.absents]
+    ];
+    var box = $('stats');
+    box.textContent = '';
+    items.forEach(function (it) {
+      var d = document.createElement('div'); d.className = 'stat';
+      var n = document.createElement('div'); n.className = 'n'; n.textContent = String(it[1] == null ? 0 : it[1]);
+      var l = document.createElement('div'); l.className = 'l'; l.textContent = it[0];
+      d.appendChild(n); d.appendChild(l); box.appendChild(d);
+    });
+    var src = $('sources');
+    src.textContent = '';
+    var keys = Object.keys(s.sources || {});
+    if (!keys.length) {
+      var none = document.createElement('span'); none.className = 'muted'; none.textContent = 'Aucune visite enregistrée pour le moment.'; src.appendChild(none);
+    }
+    keys.sort(function (a, b) { return s.sources[b] - s.sources[a]; }).forEach(function (k) {
+      var c = document.createElement('span'); c.className = 'chip';
+      c.appendChild(document.createTextNode(k + ' : '));
+      var b = document.createElement('b'); b.textContent = String(s.sources[k]); c.appendChild(b);
+      src.appendChild(c);
+    });
+  }
+
+  function cell(tr, text, cls) {
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = text == null ? '' : String(text);
+    tr.appendChild(td);
+    return td;
+  }
+
+  function renderRows() {
+    var q = $('filter').value.trim().toLowerCase();
+    var body = $('rows');
+    body.textContent = '';
+    var list = all.filter(function (r) {
+      if (!q) return true;
+      return (r.nom + ' ' + r.telephone + ' ' + r.code + ' ' + (r.email || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    list.forEach(function (r) {
+      var tr = document.createElement('tr');
+      cell(tr, fmtDate(r.created_at));
+      cell(tr, r.code);
+      cell(tr, r.nom);
+      cell(tr, r.telephone);
+      var tp = document.createElement('td');
+      var tag = document.createElement('span');
+      tag.className = 'tag ' + (r.presence === 'oui' ? 'oui' : 'non');
+      tag.textContent = r.presence === 'oui' ? 'Présent' : 'Absent';
+      tp.appendChild(tag); tr.appendChild(tp);
+      cell(tr, r.personnes, 'num');
+      cell(tr, r.email);
+      cell(tr, r.message, 'msg');
+      var ta = document.createElement('td');
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn danger'; del.textContent = 'Supprimer';
+      del.setAttribute('aria-label', 'Supprimer la réservation de ' + r.nom);
+      del.addEventListener('click', function () { removeRow(r); });
+      ta.appendChild(del); tr.appendChild(ta);
+      body.appendChild(tr);
+    });
+    $('count').textContent = list.length + ' réservation' + (list.length > 1 ? 's' : '') + ' affichée' + (list.length > 1 ? 's' : '') + (q ? ' sur ' + all.length : '') + '.';
+  }
+
+  async function removeRow(r) {
+    if (!window.confirm('Supprimer définitivement la réservation de ' + r.nom + ' (' + r.code + ') ?')) return;
+    var res = await sb.from('reservations').delete().eq('id', r.id);
+    if (res.error) { dashError('Suppression impossible : ' + res.error.message); return; }
+    await loadAll();
+  }
+
+  async function loadAll() {
+    dashError('');
+    var out = await Promise.all([
+      sb.rpc('admin_stats'),
+      sb.from('reservations').select('*').order('created_at', { ascending: false }).limit(1000)
+    ]);
+    var st = out[0], rs = out[1];
+    if (st.error || rs.error) {
+      dashError('Ce compte n’a pas accès aux données. Connectez-vous avec l’e-mail administrateur défini dans schema.sql.');
+      all = []; renderRows(); $('stats').textContent = ''; $('sources').textContent = '';
+      return;
+    }
+    renderStats(st.data || {});
+    all = rs.data || [];
+    renderRows();
+  }
+
+  function csvCell(v, raw) {
+    var s = v == null ? '' : String(v);
+    if (!raw && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function exportCsv() {
+    var head = ['Date', 'Code', 'Nom', 'Téléphone', 'Présence', 'Personnes', 'E-mail', 'Message'];
+    var lines = [head.map(function (h) { return csvCell(h, true); }).join(';')];
+    all.forEach(function (r) {
+      lines.push([
+        csvCell(fmtDate(r.created_at), true), csvCell(r.code, true), csvCell(r.nom), csvCell(r.telephone, true),
+        csvCell(r.presence === 'oui' ? 'Présent' : 'Absent', true), csvCell(r.personnes, true), csvCell(r.email), csvCell(r.message)
+      ].join(';'));
+    });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'reservations-50-ans.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  $('login-form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var err = $('l-err'), btn = $('l-btn');
+    err.hidden = true;
+    btn.disabled = true; btn.textContent = 'Connexion…';
+    var res = await sb.auth.signInWithPassword({ email: $('l-email').value.trim(), password: $('l-pass').value });
+    btn.disabled = false; btn.textContent = 'Se connecter';
+    if (res.error) { err.textContent = 'E-mail ou mot de passe incorrect.'; err.hidden = false; return; }
+    $('l-pass').value = '';
+    show('dash'); await loadAll();
+  });
+  $('logout').addEventListener('click', async function () { await sb.auth.signOut(); show('login'); });
+  $('refresh').addEventListener('click', loadAll);
+  $('export').addEventListener('click', exportCsv);
+  $('filter').addEventListener('input', renderRows);
+
+  sb.auth.getSession().then(function (r) {
+    if (r.data && r.data.session) { show('dash'); loadAll(); } else { show('login'); }
+  });
+})();
+</script>
+</body>
+</html>
