@@ -6,6 +6,6 @@
 // par les règles du fichier schema.sql.
 // N'écrivez JAMAIS ici la clé "service_role" (ou "secret").
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://jmdhqkoiyefxgngwxvr.supabase.co",
+  SUPABASE_URL: "https://jmdhqkoiyqefxgngwxvr.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_bHjLE0VbC4NG7dzaqGkEeA_cjnnm22N"
 };
